@@ -2800,3 +2800,199 @@ body {
   color: #fff;
   line-height: 1.2;
 }
+
+/* ==========================================================================
+   LANGUAGE SWITCHER & PURE AR (RTL) / PURE EN (LTR) SUPPORT
+   ========================================================================== */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(47, 58, 141, 0.08);
+  border: 1px solid var(--saden-blue-border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.top-navbar.is-dark-section .lang-switcher {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--cinematic-border);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--saden-blue);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.top-navbar.is-dark-section .lang-btn {
+  color: var(--text-light-secondary);
+}
+
+.lang-btn.active {
+  background: var(--saden-orange);
+  color: #fff;
+}
+
+.creator-quote {
+  border-right: 3px solid var(--saden-blue);
+  padding-right: 1.25rem;
+  font-size: 1.15rem;
+  color: var(--saden-blue-dark);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.story-beat--last {
+  border-right-color: transparent;
+}
+
+.two-col-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.distribution-split-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.value-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .two-col-editorial-grid,
+  .distribution-split-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .value-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .value-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pure Arabic (RTL): avoid uppercase/excess letter-spacing on Arabic labels */
+html[dir="rtl"] .en-sub {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  direction: rtl;
+}
+
+/* Pure English (LTR) Overrides */
+html[dir="ltr"] body {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-en-sans);
+}
+
+html[dir="ltr"] .slide-title-arabic,
+html[dir="ltr"] .cover-main-title,
+html[dir="ltr"] .intro-presents-title {
+  font-family: var(--font-en-display);
+}
+
+html[dir="ltr"] .nav-timeline-fill {
+  right: auto;
+  left: 0;
+}
+
+html[dir="ltr"] .show-quote-block {
+  border-right: none;
+  padding-right: 0;
+  border-left: 4px solid var(--saden-orange);
+  padding-left: 1.75rem;
+}
+
+html[dir="ltr"] .creator-quote {
+  border-right: none;
+  padding-right: 0;
+  border-left: 3px solid var(--saden-blue);
+  padding-left: 1.25rem;
+}
+
+html[dir="ltr"] .why-return-quote-box {
+  border-right: 1px solid var(--saden-blue-border);
+  border-left: 6px solid var(--saden-orange);
+}
+
+html[dir="ltr"] .story-beat {
+  padding-right: 0;
+  padding-left: 2.5rem;
+  border-right: none;
+  border-left: 2px solid rgba(255, 122, 0, 0.4);
+}
+
+html[dir="ltr"] .story-beat--last {
+  border-left-color: transparent;
+}
+
+html[dir="ltr"] .story-beat::before {
+  right: auto;
+  left: -7px;
+}
+
+html[dir="ltr"] .editorial-card::after {
+  right: auto;
+  left: 0;
+  border-right: none;
+  border-left: 2px solid rgba(255, 122, 0, 0.35);
+  border-top-right-radius: 0;
+  border-top-left-radius: 14px;
+}
+
+html[dir="ltr"] .partnership-pillar.sidn-side {
+  border-right: 1px solid var(--saden-blue-border);
+  border-left: 6px solid var(--saden-blue);
+}
+
+html[dir="ltr"] .partnership-pillar.k3ab-side {
+  border-right: 1px solid var(--saden-blue-border);
+  border-left: 6px solid var(--saden-orange);
+}
+
+html[dir="ltr"] .partnership-arrow-hub i {
+  transform: rotate(-90deg) !important;
+}
+
+html[dir="ltr"] .episode-title-en,
+html[dir="ltr"] .phase-tag {
+  text-align: left;
+}
+
+html[dir="ltr"] .creator-thumb-name {
+  right: auto;
+  left: 0.5rem;
+}
+
+html[dir="ltr"] .fvc-overlay-badge {
+  right: auto;
+  left: 0.75rem;
+}
+
+html[dir="ltr"] .modal-close-btn {
+  left: auto;
+  right: 1.5rem;
+}
+
+html[dir="ltr"] .ckh-item:hover {
+  transform: translateX(4px);
+}
